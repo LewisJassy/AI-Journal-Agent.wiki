@@ -149,17 +149,17 @@ ai-journal-agent/
 ```
 
 # 📌 Project Flow Recap
-## Mobile/Web Frontend:
+### Mobile/Web Frontend:
 Users schedule a journaling session and set preferences via the mobile app or dashboard.
-## Backend Orchestration (Node.js + Express):
+### Backend Orchestration (Node.js + Express):
 Receives schedule info, triggers Twilio calls, and handles API requests.
 Forwards transcription text to the Python AI service for processing.
-## AI/NLP Microservice (Python):
+### AI/NLP Microservice (Python):
 Processes user input (speech-to-text converted content) using AI (OpenAI GPT).
 Returns a structured journal entry and analysis.
-## Data Persistence:
+### Data Persistence:
 Journal entries are stored in PostgreSQL or Firebase Firestore.
-## Notifications & Real-Time Updates:
+### Notifications & Real-Time Updates:
 Optional Firebase Functions for push notifications or syncing.
-## User Access:
+###  User Access:
 Users review their entries on the mobile app and/or web dashboard.
