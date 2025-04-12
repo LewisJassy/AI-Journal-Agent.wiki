@@ -146,6 +146,7 @@ ai-journal-agent/
 ├── docs/                              # Project documentation, API docs, design docs, etc.
 │
 └── README.md                          # Project overview and setup instructions
+```
 
 # 📌 Project Flow Recap
 ## Mobile/Web Frontend:
