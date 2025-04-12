@@ -1,119 +1,95 @@
-Welcome to the AI-Journal-Agent wiki!
+# Welcome to the AI-Journal-Agent Wiki!
 
-🔧 Tech Stack
-Frontend (User Interface)
-Mobile App:
+## 🔧 Tech Stack
 
-React Native + Expo:
-Provides cross-platform development for both iOS and Android, enabling you to quickly prototype and deploy a native-like experience.
+### Frontend (User Interface)
 
-Optional Web Dashboard:
+#### Mobile App:
+- **React Native + Expo**:  
+  Provides cross-platform development for both iOS and Android, enabling you to quickly prototype and deploy a native-like experience.
 
-React.js + Tailwind CSS:
-A modern web interface for users to review their journal entries, set preferences, and view analytics.
+#### Optional Web Dashboard:
+- **React.js + Tailwind CSS**:  
+  A modern web interface for users to review their journal entries, set preferences, and view analytics.
 
-Backend (APIs & Logic)
-Node.js + Express.js:
+### Backend (APIs & Logic)
 
-Responsibilities:
+- **Node.js + Express.js**:  
+  Responsibilities:  
+  - Handle core API endpoints.  
+  - Manage scheduling (using libraries like `node-cron` or `Agenda.js`).  
+  - Trigger Twilio calls.  
+  - Manage user authentication and other API logic.  
+  - Act as the orchestrator by forwarding AI/NLP tasks to the Python service.
 
-Handle core API endpoints.
+- **Python (FastAPI or Flask)**:  
+  Responsibilities:  
+  - Process AI/NLP tasks such as generating journaling prompts, summarizing speech-to-text outputs, and sentiment analysis.  
+  - Interact with external APIs like OpenAI GPT.
 
-Manage scheduling (using libraries like node-cron or Agenda.js).
+- **Firebase Functions (Optional)**:  
+  Use Cases:  
+  - Handle lightweight background tasks (e.g., sending notifications, logging, or real-time data syncing).
 
-Trigger Twilio calls.
+### Voice & Telephony
 
-Manage user authentication and other API logic.
+- **Twilio**:  
+  - Schedule and initiate voice calls.  
+  - Record conversations.  
+  - Deliver interactive voice response (IVR) prompts to guide the journaling session.
 
-Act as the orchestrator by forwarding AI/NLP tasks to the Python service.
+- **Optional Voice SDK**:  
+  - **Agora.io**:  
+    For real-time voice interactions if you plan to add more interactive features later.
 
-Python (FastAPI or Flask):
+### Speech-to-Text (Transcription)
 
-Responsibilities:
+- **Google Cloud Speech-to-Text**:  
+  Offers high accuracy, particularly for phone call quality audio.
 
-Process AI/NLP tasks such as generating journaling prompts, summarizing speech-to-text outputs, and sentiment analysis.
+- **Whisper API (by OpenAI)**:  
+  An alternative known for robust transcription quality and privacy.
 
-Interact with external APIs like OpenAI GPT.
+### AI & NLP
 
-Firebase Functions (Optional):
+- **OpenAI GPT (via API)**:  
+  - Generate journaling prompts.  
+  - Process and analyze user responses.
 
-Use Cases:
+- **Optional**:  
+  - **LangChain or RAG Stack**:  
+    For advanced, personalized conversational flows as your project scales.
 
-Handle lightweight background tasks (e.g., sending notifications, logging, or real-time data syncing).
+### Database
 
-Voice & Telephony
-Twilio:
+#### Primary Options:
+1. **PostgreSQL**:  
+   Structured, relational database to store user profiles, journal entries, metadata, etc.  
+2. **Firebase Firestore**:  
+   Good for real-time syncing if you prefer a NoSQL document store.
 
-Schedule and initiate voice calls.
+### Authentication & User Management
 
-Record conversations.
+- **Firebase Auth**:  
+  Easily integrates with social logins (Google, Apple, etc.) and secures user access.
 
-Deliver interactive voice response (IVR) prompts to guide the journaling session.
+### Cloud & DevOps
 
-Optional Voice SDK:
+#### Hosting/Deployment:
+- **Frontend**: Vercel or Netlify.  
+- **Backend**: Heroku, Railway, or Render.  
+- **Scalability**: AWS, GCP, or Azure if you need more enterprise-level resources.
 
-Agora.io:
-For real-time voice interactions if you plan to add more interactive features later.
+#### Containerization:
+- **Dockerize** both Node.js and Python services to simplify deployment and scaling.
 
-Speech-to-Text (Transcription)
-Google Cloud Speech-to-Text:
+---
 
-Offers high accuracy, particularly for phone call quality audio.
+## 🏗 Proposed Project Structure
 
-Whisper API (by OpenAI):
-
-An alternative known for robust transcription quality and privacy.
-
-AI & NLP
-OpenAI GPT (via API):
-
-Generate journaling prompts.
-
-Process and analyze user responses.
-
-Optional:
-
-LangChain or RAG Stack:
-For advanced, personalized conversational flows as your project scales.
-
-Database
-Primary Options:
-
-PostgreSQL:
-Structured, relational database to store user profiles, journal entries, metadata, etc.
-
-Firebase Firestore:
-Good for real-time syncing if you prefer a NoSQL document store.
-
-Authentication & User Management
-Firebase Auth:
-
-Easily integrates with social logins (Google, Apple, etc.) and secures user access.
-
-Alternatives:
-
-Auth0 or Supabase Auth:
-For more customized authentication needs.
-
-Cloud & DevOps
-Hosting/Deployment:
-
-Frontend: Vercel or Netlify.
-
-Backend: Heroku, Railway, or Render.
-
-Scalability: AWS, GCP, or Azure if you need more enterprise-level resources.
-
-Containerization:
-
-Dockerize both Node.js and Python services to simplify deployment and scaling.
-
-🏗 Proposed Project Structure
 Here’s a folder structure to illustrate how the different components of your application could be organized:
 
-bash
-Copy
-Edit
+```plaintext
 ai-journal-agent/
 ├── backend/
 │   ├── node-service/                  # Node.js + Express APIs
@@ -138,7 +114,7 @@ ai-journal-agent/
 │   │   └── requirements.txt
 │   │
 │   ├── firebase-functions/            # Optional: Serverless functions for lightweight tasks
-│   │   ├── functions/                 
+│   │   ├── functions/
 │   │   │   └── index.js               # Firebase Functions code
 │   │   └── package.json
 │   │
@@ -170,32 +146,19 @@ ai-journal-agent/
 ├── docs/                              # Project documentation, API docs, design docs, etc.
 │
 └── README.md                          # Project overview and setup instructions
-📌 Project Flow Recap
-Mobile/Web Frontend:
 
-User schedules a journaling session and sets preferences via the mobile app or dashboard.
-
-Backend Orchestration (Node.js + Express):
-
+# 📌 Project Flow Recap
+## Mobile/Web Frontend:
+Users schedule a journaling session and set preferences via the mobile app or dashboard.
+## Backend Orchestration (Node.js + Express):
 Receives schedule info, triggers Twilio calls, and handles API requests.
-
 Forwards transcription text to the Python AI service for processing.
-
-AI/NLP Microservice (Python):
-
+## AI/NLP Microservice (Python):
 Processes user input (speech-to-text converted content) using AI (OpenAI GPT).
-
 Returns a structured journal entry and analysis.
-
-Data Persistence:
-
+## Data Persistence:
 Journal entries are stored in PostgreSQL or Firebase Firestore.
-
-Notifications & Real-Time Updates:
-
+## Notifications & Real-Time Updates:
 Optional Firebase Functions for push notifications or syncing.
-
-User Access:
-
+## User Access:
 Users review their entries on the mobile app and/or web dashboard.
-
